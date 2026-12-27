@@ -1,4 +1,4 @@
-Whispering Avatar 6.4.2 | ChromieCraft / WoW 3.3.5a
+Whispering Avatar 6.4.3 | ChromieCraft / WoW 3.3.5a
 
 Installation
 Close WoW and replace Interface\AddOns\WhisperingAvatar with this folder.

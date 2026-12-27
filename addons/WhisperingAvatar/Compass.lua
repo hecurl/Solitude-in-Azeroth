@@ -452,17 +452,21 @@ local function atDestination()
  return false
 end
 local pendingLove,showingLove
+local combatFade,combatAlpha
+local combatFadeDuration=.8
 local function hideLine()
+ combatFade,combatAlpha=nil,nil
  pendingLove,showingLove=nil,false
  personal,age,automatic=false,10,false
  whisper:Hide()
 end
 addon.clearLine=hideLine
 function addon.ready(test)
- return not addon.photoActive and not addon.reading and db and age>=thoughtDuration and not addon.cinema and not addon.unsafe()
+ return not combatFade and not addon.photoActive and not addon.reading and db and age>=thoughtDuration and not addon.cinema and not addon.unsafe()
   and (test or GetTime()-lastPopup>=personalGap)
 end
 local function display(line,life,commit)
+ combatFade,combatAlpha=nil,nil
  pendingLove=commit and function() commit() addon.remember(line) end
  showingLove=commit~=nil
  age=0
@@ -562,6 +566,21 @@ local function sense(auto,manualFlight,refresh)
 end
 local function showThought(dt)
  if addon.photoActive then return end
+ -- Finish an interrupted thought gently, even if combat ends during the fade.
+ -- Capture the current opacity so an interruption during fade-in never flashes.
+ if combatFade or UnitAffectingCombat("player") then
+  if not combatFade and whisper:IsShown() then
+   combatFade,combatAlpha=0,whisper:GetAlpha()
+   pendingLove=nil
+  end
+  if combatFade then
+   combatFade=combatFade+dt
+   local progress=math.min(1,combatFade/combatFadeDuration)
+   whisper:SetAlpha(combatAlpha*(1-progress*progress*(3-2*progress)))
+   if progress>=1 then hideLine() end
+  end
+  return
+ end
  local quiet=quietThoughts()
  if personal then
   age=age+dt

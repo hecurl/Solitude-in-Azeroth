@@ -1,4 +1,4 @@
-WHISPERING AVATAR 6.4.2  /  WoW 3.3.5a
+WHISPERING AVATAR 6.4.3  /  WoW 3.3.5a
 Replace the entire WhisperingAvatar folder while WoW is closed. Keep WTF.
 For screenshots, wait for the login greeting to end and close your map.
 Stand alone outdoors out of combat. Repeat a thought command to reroll.
@@ -186,3 +186,5 @@ Each pool shuffles separately. A preview has its own temporary shuffle.
 An interrupted affectionate thought remains eligible if it was visible for
 less than 1.5 seconds. The next attempt respects normal popup spacing.
 The special farewell still requires a logout countdown.
+
+6.4.3: Visible thoughts fade out over 0.8 seconds when combat starts.
