@@ -4,7 +4,7 @@
 
 Birds among the trees. An owl beneath an unseen moon. The familiar murmur of town at the journey’s end.
 
-![A traveler on a striped mount pauses among autumn trees beneath misty mountains](../../screenshots/TheSoundOfThousands/main.webp)
+![Sunlight and blue sky through a canopy of woodland trees](../../screenshots/TheSoundOfThousands/main.webp)
 
 ## What you hear
 
@@ -12,11 +12,15 @@ The mix follows your location and the server clock. Twilight runs from 05:00 to 
 
 ### Settlements
 
+![A quiet cobbled street lined with blue-roofed buildings and flower boxes](../../screenshots/TheSoundOfThousands/town.webp)
+
 | Setting | Sounds |
 | --- | --- |
 | City | A steady market murmur, pigeons and sparrows by day. Quieter streets at night. |
 | Town | Shorter stretches of chatter, with sparrows by day and barn owls at night. |
 | Inn | Muffled conversation, laughter and clinking tableware. |
+
+![A candlelit inn with wooden tables, mugs and shelves of barrels](../../screenshots/TheSoundOfThousands/inn.webp)
 
 ### Outdoors
 
