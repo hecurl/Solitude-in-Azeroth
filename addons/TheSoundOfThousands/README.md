@@ -4,6 +4,8 @@
 
 Stop in Stormwind’s Trade District and listen. A pigeon flutters above the quiet murmur of the market. At dusk in Elwynn Forest, listen for blackbirds and owls.
 
+![A traveler on a striped mount pauses among autumn trees beneath misty mountains](../../screenshots/TheSoundOfThousands/main.webp)
+
 ## What you hear
 
 The mix follows your location and the server clock. Twilight runs from 05:00 to 08:00 and 18:00 to 21:00. To try a setting, type `/tsot test` followed by the name in the first column.
