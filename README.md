@@ -25,18 +25,6 @@ That’s why I made Solitude in Azeroth. The interface fades, the map leaves roo
 
 Close WoW and extract the [full collection](downloads/Solitude-in-Azeroth.zip?raw=1) into `Interface/AddOns`. Each addon gets its own folder.
 
-### Upgrading from older folders
-
-Remove only the old folders listed below from `Interface/AddOns` before extracting the ZIP. Keeping both versions can load the same addon twice.
-
-| Old folder | New folder |
-| --- | --- |
-| `BloodyScreen` | `BleedingWounds` |
-| `ViewDistanceAutoAdjuster` | `OfNearAndFar` |
-| `XPGainPopGone` | `Uncounted` |
-
-To keep your color and camera settings, open `WTF/Account/<account>/<realm>/<character>/SavedVariables` while WoW is closed. Before your first login, copy `BloodyScreen.lua` to `BleedingWounds.lua` and `ViewDistanceAutoAdjuster.lua` to `OfNearAndFar.lua` if present. Keep the originals as backups and leave existing destination files alone. Repeat for each character. Uncounted has no settings to copy.
-
 ## License
 
 **© 2026 hecurl. All Rights Reserved.** You can play for free and customize the addons privately. Please share the official download link. Redistribution and publication of modified versions require prior written permission. Third-party licenses still apply. [Read the full terms](LICENSE).
