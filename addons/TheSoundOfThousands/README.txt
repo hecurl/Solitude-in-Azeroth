@@ -1,4 +1,4 @@
-THE SOUND OF THOUSANDS 2.0.4  |  Wrath 3.3.5a  |  English client
+THE SOUND OF THOUSANDS 2.0.5  |  Wrath 3.3.5a  |  English client
 
 Exit WoW. Remove the old TheSoundOfThousands folder before upgrading. Install TheSoundOfThousands.
 The file should be Interface/AddOns/TheSoundOfThousands/TheSoundOfThousands.toc.
@@ -68,3 +68,20 @@ Forest Ambience by TinyWorlds, CC0, edited for length, fades and level.
 https://opengameart.org/content/forest-ambience
 https://creativecommons.org/publicdomain/zero/1.0/
 The downloads contain 78 ambience clips, each at two volume levels. The MP3s come from audio generated with OpenAI Sound and TinyWorlds’ CC0 recording Forest Ambience. The source folder contains the same mix in WAV format. No Blizzard audio files are included.
+
+FOREST BACKGROUND UPDATE 2.0.5
+Six different 8-second birdsong excerpts with 1.2-second fade-ins and
+1.5-second fade-outs replace the previous birds background. Existing
+shuffle order, timing and quiet volume levels are preserved.
+
+Evening Birdsong.wav by Benboncan
+https://freesound.org/people/Benboncan/sounds/116667/
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Source: Freesound high-quality MP3 preview of the recording.
+Changes: six 8-second excerpts starting at 20, 65, 110, 180, 250 and 330
+seconds; converted to mono 22050 Hz; level matched to the previous quiet
+mix; 1.2-second fade-in and 1.5-second fade-out; soft versions at 40% gain.
+Distributed as birds1 through birds6, including their soft variants.
+These clips retain CC BY 4.0 and are not covered by the collection's
+All Rights Reserved restriction. No endorsement by the creator is implied.

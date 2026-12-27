@@ -63,6 +63,6 @@ Close WoW. For an update, remove the old `TheSoundOfThousands` addon folder firs
 
 ## Audio credits
 
-The downloads contain 78 ambience clips, each at two volume levels. The MP3s come from audio generated with OpenAI Sound and TinyWorlds’ CC0 recording [Forest Ambience](https://opengameart.org/content/forest-ambience). The source folder contains the same mix in WAV format. No Blizzard audio files are included.
+The downloads contain 78 ambience clips, each at two volume levels. The MP3s come from audio generated with OpenAI Sound and TinyWorlds’ CC0 recording [Forest Ambience](https://opengameart.org/content/forest-ambience). The six forest background clips use [Evening Birdsong by Benboncan](https://freesound.org/people/Benboncan/sounds/116667/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), trimmed, level-matched and given gentle fades. See [audio credits](AUDIO-CREDITS.txt). The source folder contains the same mix in WAV format. No Blizzard audio files are included.
 
-**2.0.4** · WoW 3.3.5a · English client · [Full collection](../../downloads/Solitude-in-Azeroth.zip?raw=1)
+**2.0.5** · WoW 3.3.5a · English client · [Full collection](../../downloads/Solitude-in-Azeroth.zip?raw=1)

@@ -1,0 +1,11 @@
+Evening Birdsong.wav by Benboncan
+https://freesound.org/people/Benboncan/sounds/116667/
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Source: Freesound high-quality MP3 preview of the recording.
+Changes: six 8-second excerpts starting at 20, 65, 110, 180, 250 and 330
+seconds; converted to mono 22050 Hz; level matched to the previous quiet
+mix; 1.2-second fade-in and 1.5-second fade-out; soft versions at 40% gain.
+Distributed as birds1 through birds6, including their soft variants.
+These clips retain CC BY 4.0 and are not covered by the collection's
+All Rights Reserved restriction. No endorsement by the creator is implied.
