@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: Dumb Map
+## Notes: Show or hide all world-map markers together. Windowed map.
+## Version: 10.1
+## SavedVariables: DumbMapSettings
+DumbMap.lua

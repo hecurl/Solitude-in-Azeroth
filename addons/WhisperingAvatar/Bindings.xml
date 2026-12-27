@@ -1,0 +1,8 @@
+<Bindings>
+  <Binding name="ALITTLELIFE_SHOW" header="ALITTLELIFE">
+    WhisperingAvatar_Show()
+  </Binding>
+  <Binding name="ALITTLELIFE_AREA" header="ALITTLELIFE">
+    WhisperingAvatar_Area()
+  </Binding>
+</Bindings>

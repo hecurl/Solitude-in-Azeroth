@@ -1,0 +1,131 @@
+Whispering Avatar 6.4.2 | ChromieCraft / WoW 3.3.5a
+
+Installation
+Close WoW and replace Interface\AddOns\WhisperingAvatar with this folder.
+Keep the folder name and character WTF saved variables to retain history.
+Disable standalone Discovery and SimpleCompass if installed separately.
+
+Thought navigation
+R or /whisperingavatar show refreshes the exploration thought using your current
+position and character facing. The camera alone does not change facing.
+R bypasses the old manual cooldown so turning and pressing again updates
+the relative direction immediately. It does not restart the automatic timer.
+Nearby destinations use ahead, behind, left, right and diagonal directions.
+Destinations at least one quarter of the zone width away include a compass
+direction AND a current relative direction. For example:
+"I wonder what awaits me far to the northeast. That's back to my right from here."
+Flight-master hints use the same combined directions when far away.
+These are direct bearings, not safe paths or floor-aware navigation.
+Thoughts remain silent while the map is open, in towns, groups, instances,
+while dead, on flights or detected ships, and at exploration destinations.
+R also waits during combat.
+Automatic direction thoughts use five minutes; ambient reflections use twenty
+minutes when no eligible destinations remain. Leaving a paused location starts a fresh five-minute
+wait for directions, or twenty minutes in ambient mode. Missing-location checks
+retry after 15 seconds.
+
+Compass and area name
+Alt+R shows your current place above a live compass for five seconds.
+Press it again to restart the timer. Turn to line up a direction with the gold pointer.
+The world map shows your current area while open.
+In ghost form the compass stays visible. The red cross points toward your
+body when the game supplies its position.
+R requests a thought. Assign Show area and compass in Key Bindings if Alt+R is in use.
+Your automatic hint setting is preserved.
+
+Useful commands
+/whisperingavatar status       Show pause reason, available targets or countdown
+/whisperingavatar show         Refresh the current exploration thought (same as R)
+/whisperingavatar auto on      Enable automatic thoughts
+/whisperingavatar auto off     Disable automatic thoughts
+/whisperingavatar visited      Dismiss the last suggested destination in this zone
+/whisperingavatar undo         Undo the latest manual dismissal
+/whisperingavatar history      Show recorded visit and flight-map counts
+/whisperingavatar ship         Toggle a manual travel pause
+/whisperingavatar uncertain    Toggle unverified-site hints
+/whisperingavatar flight       Request a known flight stop
+/whisperingavatar textsize 28  Change thought font size (16 to 64)
+
+History and coverage
+Existing visit, discovery, ground-coverage and flight records are preserved.
+Ground travel uses seven-yard cells, without a travel timeline. Ground mounts
+count; ghosts, flights and detected ships do not. Coordinates are 2D, so
+separate floors can share positions. Ten-yard arrival marks a physical visit.
+Map reveal, saved discovery names and manual dismissals filter finished hints.
+Sites without reliable exploration evidence are normally omitted unless
+/whisperingavatar uncertain is enabled. Dungeon points are separately eligible.
+Open a flight map on each continent to sync known flight stops. Walking past
+a flight master does not mark its flight path learned.
+The atlas includes Classic, Outland and Northrend, with 58 dungeon portal
+locations. Some wings share a portal; raids are not included. Visiting a portal
+is not completing the dungeon. See DUNGEONS.txt for portal locations.
+This is client-era location coverage, not a check of server unlocks.
+Town matching uses English zone/subzone names plus the client's resting flag.
+Custom locations and other client languages can have gaps. See TOWN_COVERAGE.txt.
+Ship detection is approximate; /whisperingavatar ship provides a manual pause.
+Discoveries are recorded without banners.
+
+Data sources
+https://github.com/Cosmurge/WoW12340_DBC
+https://github.com/azerothcore/azerothcore-wotlk/blob/master/data/sql/base/db_world/areatrigger_teleport.sql
+Wayfarer Display is adapted from Cinzel, under the SIL Open Font License; see OFL.txt.
+
+Expanded wording (4.13)
+1,000 main text patterns: 888 directional and 112 without a specific bearing
+(64 nearby/look-around, 48 familiar-area). This preserves the previous 11.2%
+text-pool balance, not a random appearance rate. Situations still select the
+pool. This navigation pool is unchanged by the separate ambient pool below.
+Near and onward each have 40 wordings per bearing; their shuffle order is
+shared across bearings to reduce similar wording when you turn. Far and
+very-far each have 80 patterns; flight discovery has 64 and familiar flights
+24. Longer variants combine a navigation sentence with a quiet follow-up.
+Exact lines do not repeat until their current shuffle bag is exhausted.
+Similar expanded openings are separated where possible. Short fallbacks
+for unavailable location/facing data are outside these pool counts.
+
+Ambient reflections (4.14)
+120 new lines: 40 about animals, 40 about nature, and 40 about surroundings
+and quiet everyday moments. When the current supported map has a valid
+player position but no eligible destination or flight hint, these replace
+the old silent automatic check and generic R response. Automatic reflections
+use a twenty-minute schedule. R immediately requests a fresh one.
+They share the expanded 240-line shuffle bag described below.
+Existing town, group, combat, instance, and travel pauses remain.
+When a destination becomes eligible again, directional hints take priority.
+No eligible targets is not proof of full zone completion: filters and flight
+sync state may exclude locations. Reflections do not mark anything visited.
+They are general hopes and observations, not claims of detected animals,
+weather or objects. The navigation pool's 11.2% balance is unchanged; this
+separate post-exploration pool is entirely non-directional.
+
+Solitude and philosophy (4.15)
+120 additional reflections: 40 solitude, 40 life and death, 40 powerlessness.
+The ambient pool now contains 240 distinct lines across six equal themes.
+All 240 share one shuffle bag, with no exact repeat until the bag is used up.
+The existing 1,000 navigation patterns, their balance, triggers, key binding,
+pauses, timing, world-map name and ghost compass behavior are unchanged.
+These are your character’s first-person reflections, not attributed literary quotations.
+Four lines restored from earlier conversation work on 2026-11-15:
+- The truth need not take my side.
+- Must a life have one purpose to be worth living?
+- I can feel small without feeling worthless.
+- I can be helpful without fighting for the highest place.
+The remaining new lines were written for this update. No quotation from the
+separate poems/essays collections was used without confirming its provenance.
+
+Ambient interval (4.16)
+Automatic ambient reflections are now twenty minutes apart. On switching from
+navigation to ambient mode, the current interval extends to twenty minutes
+from its start; the first ambient popup is not shown at the five-minute check.
+R can still request an immediate thought without restarting that interval.
+The addon checks for new directions every five minutes even in ambient mode.
+All existing pause conditions and saved exploration history are preserved.
+
+Bug fixes (4.17)
+R-requested popups now stop when combat starts,
+matching automatic popup suppression. Entering a different zone resets the
+navigation cadence to five minutes, rather than carrying over the previous
+zone's twenty-minute ambient delay. If no eligible targets exist there, it
+switches to the twenty-minute ambient interval as before. Same-zone transitions
+do not reset the cadence just because a loading event fires.
+Validation used a Lua 5.1 simulated client, not a live WoW client.

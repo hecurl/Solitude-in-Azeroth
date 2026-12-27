@@ -1,0 +1,9 @@
+WHISPERING AVATAR 6.4.2  /  WoW 3.3.5a
+
+Exit the game. Replace the WhisperingAvatar folder in Interface/AddOns with
+the complete folder from this ZIP. Keep your WTF folder and saved variables.
+No other Chromie Immersion addon needs to be changed.
+
+Log in alone outdoors, wait for the greeting, then type /diary preview.
+The sample uses no sound or screen dimming and does not enter the archive.
+Use /whisperingavatar for settings. See README.txt for timing and controls.

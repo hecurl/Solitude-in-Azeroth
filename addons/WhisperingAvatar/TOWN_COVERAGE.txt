@@ -1,0 +1,593 @@
+Town coverage audit for WhisperingAvatar 3.8
+
+Reviewed 2,307 area records and 22,550 building records from build 12340.
+Included 309 area records and 123 additional building aliases across 69 zone groups.
+Counts include city districts, starting settlements, outposts and service camps.
+They are not a count of separate towns.
+
+Exact zone and location names are required. Resting detection is independent.
+English client names are supported. Runtime minimap labels supplement subzone text.
+Buildings inherit inclusion only when the data links them to an included area.
+Areas and buildings without those links can still be missed.
+
+Explicit corrections from 3.7
+Sunsail Anchorage and Skettis are hostile areas. Blackwind Landing stays included.
+Stromgarde Keep and Blackhoof Village are excluded despite their town flags.
+Phase-dependent hubs may be hostile before their quests are completed.
+
+Sources
+https://github.com/Cosmurge/WoW12340_DBC/blob/main/Localized/enUS/AreaTable.csv
+https://github.com/Cosmurge/WoW12340_DBC/blob/main/Localized/enUS/WMOAreaTable.csv
+https://www.azerothcore.org/wiki/areatable
+
+Included names by zone
+
+Arathi Highlands
+  Go'Shek Farm (town/capital flag)
+  Hammerfall (existing settlement)
+  O'Breen's Camp (reviewed service camp or building)
+  Refuge Pointe (existing settlement)
+
+Ashenvale
+  Astranaar (existing settlement)
+  Forest Song (existing settlement)
+  Kargathia Keep (town/capital flag)
+  Maestra's Post (existing settlement)
+  Silverwind Refuge (town/capital flag)
+  Silverwing Grove (town/capital flag)
+  Silverwing Outpost (town/capital flag)
+  Solace Glade (building alias)
+  Splintertree Post (existing settlement)
+  Warsong Labor Camp (town/capital flag)
+  Warsong Lumber Camp (town/capital flag)
+  Zoram'gar Outpost (existing settlement)
+
+Azshara
+  Talrendis Point (existing settlement)
+  Valormok (existing settlement)
+
+Azuremyst Isle
+  Ammen Ford (existing settlement)
+  Ammen Vale (existing settlement)
+  Azure Watch (existing settlement)
+  Odesyus' Landing (existing settlement)
+  Stillpine Hold (existing settlement)
+  Valaar's Berth (existing settlement)
+
+Badlands
+  Kargath (existing settlement)
+
+Blade's Edge Mountains
+  Evergrove (existing settlement)
+  Mok'Nathal Village (existing settlement)
+  Ogri'la (existing settlement)
+  Skyguard Outpost (reviewed service camp or building)
+  Sylvanaar (existing settlement)
+  Thunderlord Stronghold (existing settlement)
+  Toshley's Station (existing settlement)
+
+Blasted Lands
+  Nethergarde Keep (existing settlement)
+
+Bloodmyst Isle
+  Blood Watch (existing settlement)
+  Kessel's Crossing (town/capital flag)
+
+Borean Tundra
+  Amber Ledge (existing settlement)
+  Bor'gorok Outpost (existing settlement)
+  D.E.H.T.A. Encampment (reviewed service camp or building)
+  Fizzcrank Airstrip (existing settlement)
+  Garrosh's Landing (reviewed service camp or building)
+  Grommash Hold (building alias)
+  Taunka'le Village (existing settlement)
+  Unu'pe (existing settlement)
+  Valiance Keep (existing settlement)
+  Warsong Farms Outpost (reviewed service camp or building)
+  Warsong Hold (existing settlement)
+
+Burning Steppes
+  Flame Crest (existing settlement)
+  Morgan's Vigil (existing settlement)
+
+Crystalsong Forest
+  Sunreaver's Command (existing settlement)
+  Windrunner's Overlook (existing settlement)
+
+Dalaran
+  A Hero's Welcome (building alias)
+  All That Glitters Prospecting Co. (building alias)
+  Antonidas Memorial (town/capital flag)
+  Archmage Vargoth's Retreat (building alias)
+  Barbershop (building alias)
+  Cantrips & Crows (building alias)
+  Cartier & Co. Fine Jewelry (building alias)
+  Circle of Wills (town/capital flag)
+  Curiosities & Moore (building alias)
+  Dalaran (town/capital flag)
+  Dalaran City (town/capital flag)
+  Dalaran Floating Rocks (town/capital flag)
+  Dalaran Island (town/capital flag)
+  Dalaran Merchant's Bank (building alias)
+  Dalaran Visitor Center (building alias)
+  First to Your Aid (building alias)
+  Forge of Fate (building alias)
+  Glorious Goods (building alias)
+  Hall of the Lion (building alias)
+  Krasus' Landing (town/capital flag)
+  Langrom's Leather & Links (building alias)
+  Legendary Leathers (building alias)
+  Like Clockwork (building alias)
+  Magical Menagerie (building alias)
+  Magus Commerce Exchange (town/capital flag)
+  One More Glass (building alias)
+  Runeweaver Square (town/capital flag)
+  Sewer Exit Pipe (town/capital flag)
+  Simply Enchanting (building alias)
+  Sisters Sorcerous (building alias)
+  Sunreaver's Sanctuary (town/capital flag)
+  Talismanic Textiles (building alias)
+  Tanks for Everything (building alias)
+  The Agronomical Apothecary (building alias)
+  The Arsenal Absolute (building alias)
+  The Bank of Dalaran (building alias)
+  The Beer Garden (building alias)
+  The Black Market (building alias)
+  The Eventide (town/capital flag)
+  The Filthy Animal (building alias)
+  The Hunter's Reach (building alias)
+  The Ledgerdemain Lounge (building alias)
+  The Legerdemain Lounge (building alias)
+  The Militant Mystic (building alias)
+  The Purple Parlor (building alias)
+  The Scribes' Sacellum (building alias)
+  The Silver Enclave (town/capital flag)
+  The Threads of Fate (building alias)
+  The Underbelly (town/capital flag)
+  The Violet Citadel (town/capital flag)
+  The Violet Citadel Spire (town/capital flag)
+  The Violet Gate (building alias)
+  The Violet Hold (town/capital flag)
+  The Violet Spire (building alias)
+  The Wonderworks (building alias)
+  Trade District (building alias)
+  Vargoth's Retreat (town/capital flag)
+  Violet Citadel Balcony (town/capital flag)
+
+Darkshore
+  Auberdine (existing settlement)
+
+Darnassus
+  Cenarion Enclave (child area)
+  Craftsmen's Terrace (child area)
+  Darnassus (town/capital flag)
+  Temple of the Moon (building alias)
+  The Temple Gardens (child area)
+  Tradesmen's Terrace (child area)
+  Tradesmen's terrace (building alias)
+  Warrior's Terrace (child area)
+
+Desolace
+  Ghost Walker Post (town/capital flag)
+  Nijel's Point (existing settlement)
+  Scrabblescrew's Camp (reviewed service camp or building)
+  Shadowprey Village (existing settlement)
+
+Dragonblight
+  Agmar's Hammer (existing settlement)
+  Crusader's Landing (reviewed service camp or building)
+  Moa'ki Harbor (existing settlement)
+  Nozzlerust Post (reviewed service camp or building)
+  Stars' Rest (existing settlement)
+  Thorson's Post (reviewed service camp or building)
+  Venomspite (existing settlement)
+  Westwind Refugee Camp (reviewed service camp or building)
+  Wintergarde Keep (existing settlement)
+  Wyrmrest Temple (existing settlement)
+
+Dun Morogh
+  Amberstill Ranch (reviewed service camp or building)
+  Anvilmar (existing settlement)
+  Brewnall Village (existing settlement)
+  Coldridge Valley (existing settlement)
+  Gates of Ironforge (town/capital flag)
+  Kharanos (existing settlement)
+  Misty Pine Refuge (reviewed service camp or building)
+  North Gate Outpost (town/capital flag)
+  South Gate Outpost (town/capital flag)
+  Steelgrill's Depot (existing settlement)
+
+Durotar
+  Jaggedswine Farm (reviewed service camp or building)
+  Razor Hill (existing settlement)
+  Rocktusk Farm (reviewed service camp or building)
+  Sen'jin Village (existing settlement)
+  Tor'kren Farm (reviewed service camp or building)
+  Valley of Trials (existing settlement)
+
+Duskwood
+  Darkshire (existing settlement)
+
+Dustwallow Marsh
+  Brackenwall Village (existing settlement)
+  Mudsprocket (existing settlement)
+  Nat's Landing (reviewed service camp or building)
+  Tabetha's Farm (reviewed service camp or building)
+  Theramore (name alias)
+  Theramore Isle (existing settlement)
+
+Eastern Plaguelands
+  Acherus: The Ebon Hold (town/capital flag)
+  Light's Hope Chapel (existing settlement)
+  Quel'Lithien Lodge (reviewed service camp or building)
+
+Elwynn Forest
+  Eastvale Logging Camp (existing settlement)
+  Goldshire (existing settlement)
+  Hall of Arms (building alias)
+  Library Wing (building alias)
+  Main Hall (building alias)
+  Northshire Abbey (existing settlement)
+  Northshire Valley (existing settlement)
+  The Stonefield Farm (reviewed service camp or building)
+  Westbrook Garrison (town/capital flag)
+
+Eversong Woods
+  Fairbreeze Village (existing settlement)
+  Falconwing Square (existing settlement)
+  Sunstrider Isle (existing settlement)
+  Thuron's Livery (town/capital flag)
+
+Felwood
+  Bloodvenom Post (existing settlement)
+  Emerald Sanctuary (existing settlement)
+  Talonbranch Glade (existing settlement)
+
+Feralas
+  Camp Mojache (existing settlement)
+  Feathermoon Stronghold (existing settlement)
+  Thalanaar (existing settlement)
+
+Ghostlands
+  Sanctum of the Sun (town/capital flag)
+  Tranquillien (existing settlement)
+
+Grizzly Hills
+  Amberpine Lodge (existing settlement)
+  Camp Oneqwah (existing settlement)
+  Conquest Hold (existing settlement)
+  Harkor's Camp (reviewed service camp or building)
+  Ruuna's Camp (reviewed service camp or building)
+  Westfall Brigade Encampment (existing settlement)
+
+Hellfire Peninsula
+  Cenarion Post (existing settlement)
+  Expedition Point (town/capital flag)
+  Falcon Watch (existing settlement)
+  Honor Hold (existing settlement)
+  Mag'har Post (reviewed service camp or building)
+  Reaver's Fall (town/capital flag)
+  Spinebreaker Post (town/capital flag)
+  Temple of Telhamat (existing settlement)
+  Thrallmar (existing settlement)
+
+Hillsbrad Foothills
+  Southshore (existing settlement)
+  Tarren Mill (existing settlement)
+
+Howling Fjord
+  Apothecary Camp (existing settlement)
+  Camp Winterhoof (existing settlement)
+  Explorers' League Outpost (reviewed service camp or building)
+  Fort Wildervar (existing settlement)
+  Kamagua (existing settlement)
+  New Agamand (existing settlement)
+  New Agamand Inn (reviewed service camp or building)
+  Scalawag Point (existing settlement)
+  Valgarde (existing settlement)
+  Vengeance Landing (existing settlement)
+  Vengeance Landing Inn (reviewed service camp or building)
+  Vengeance Landing Inn, Howling Fjord (building alias)
+  Westguard Inn (reviewed service camp or building)
+  Westguard Keep (existing settlement)
+
+Icecrown
+  Argent Tournament Grounds (existing settlement)
+  Blackwatch (reviewed service camp or building)
+  Crusader's Spire (building alias)
+  Crusaders' Pinnacle (existing settlement)
+  Death's Rise (existing settlement)
+  First Legion Forward Camp (reviewed service camp or building)
+  Hall of the Crusade (building alias)
+  The Shadow Vault (existing settlement)
+
+Ironforge
+  City of Ironforge (building alias)
+  Gnomes (building alias)
+  Hall of Arms (building alias)
+  Hall of Explorers (building alias)
+  Hall of Mysteries (building alias)
+  Ironforge (town/capital flag)
+  Market Walk (building alias)
+  Old Ironforge (building alias)
+  The Commerce Ward (building alias)
+  The Forlorn Cavern (town/capital flag)
+  The Great Forge (building alias)
+  The High Seat (building alias)
+  The Library (building alias)
+  The Military Ward (building alias)
+  The Mystic Ward (building alias)
+  Tinker Town (building alias)
+  Vault of Ironforge (building alias)
+
+Isle of Quel'Danas
+  Shattered Sun Staging Area (town/capital flag)
+  Sun's Reach Armory (existing settlement)
+  Sun's Reach Harbor (existing settlement)
+  Sun's Reach Sanctum (existing settlement)
+
+Loch Modan
+  Algaz Station (town/capital flag)
+  Stonewrought Dam (town/capital flag)
+  Stoutlager Inn (reviewed service camp or building)
+  The Farstrider Lodge (existing settlement)
+  Thelsamar (existing settlement)
+  Valley of Kings (town/capital flag)
+
+Moonglade
+  Nighthaven (existing settlement)
+
+Mulgore
+  Bloodhoof Village (existing settlement)
+  Camp Narache (existing settlement)
+  Red Cloud Mesa (town/capital flag)
+
+Nagrand
+  Aeris Landing (reviewed service camp or building)
+  Garadar (existing settlement)
+  Halaa (existing settlement)
+  Telaar (existing settlement)
+
+Netherstorm
+  Area 52 (existing settlement)
+  Cosmowrench (existing settlement)
+  Midrealm Post (reviewed service camp or building)
+  Protectorate Watch Post (reviewed service camp or building)
+  The Stormspire (existing settlement)
+  Tuluman's Landing (reviewed service camp or building)
+
+Orgrimmar
+  Cleft of Shadow (building alias)
+  Grommash Hold (building alias)
+  Hall of the Brave (building alias)
+  Orgrimmar (town/capital flag)
+  The Drag (building alias)
+  The Ring of Valor (building alias)
+  Trade District (building alias)
+  Valley of Honor (building alias)
+  Valley of Spirits (building alias)
+  Valley of Strength (building alias)
+  Valley of Wisdom (building alias)
+  Warrior's District (building alias)
+
+Redridge Mountains
+  Lakeshire (existing settlement)
+  Lakeshire Inn (building alias)
+  Lakeshire Town Hall (building alias)
+
+Searing Gorge
+  Tanner Camp (reviewed service camp or building)
+  Thorium Point (existing settlement)
+
+Shadowmoon Valley
+  Altar of Sha'tar (existing settlement)
+  Oronok's Farm (reviewed service camp or building)
+  Sanctum of the Stars (existing settlement)
+  Shadowmoon Village (existing settlement)
+  Wildhammer Stronghold (existing settlement)
+
+Shattrath City
+  Aldor Rise (town/capital flag)
+  Bank (building alias)
+  Inn (building alias)
+  Lower City (town/capital flag)
+  Scryer's Tier (town/capital flag)
+  Shattrath City (town/capital flag)
+  Shrine of Unending Light (building alias)
+  Terrace of Light (town/capital flag)
+  The Seer's Library (building alias)
+  World's End Tavern (building alias)
+
+Sholazar Basin
+  Dorian's Outpost (reviewed service camp or building)
+  Lakeside Landing (reviewed service camp or building)
+  Nesingwary Base Camp (existing settlement)
+  Rainspeaker Canopy (existing settlement)
+  River's Heart (existing settlement)
+
+Silithus
+  Bronzebeard Encampment (reviewed service camp or building)
+  Cenarion Hold (existing settlement)
+
+Silvermoon City
+  Court of the Sun (building alias)
+  Falconwing Square (building alias)
+  Farstriders' Square (building alias)
+  Murder Row (building alias)
+  Silvermoon City (town/capital flag)
+  The Bazaar (building alias)
+  The Royal Exchange (building alias)
+  The Sanctum (building alias)
+  The Shepherd's Gate (town/capital flag)
+
+Silverpine Forest
+  The Sepulcher (existing settlement)
+
+Stonetalon Mountains
+  Malaka'jin (existing settlement)
+  Stonetalon Peak (existing settlement)
+  Sun Rock Retreat (existing settlement)
+
+Stormwind City
+  Bank (building alias)
+  Cathedral Square (building alias)
+  Cathedral of Light (building alias)
+  Champion's Hall (building alias)
+  Command Center (building alias)
+  Cut-Throat Alley (building alias)
+  Dwarven District (building alias)
+  Mage Quarter (building alias)
+  Old Town (building alias)
+  Petitioner's Chamber (building alias)
+  Royal Gallery (building alias)
+  Royal Library (building alias)
+  SI:7 (building alias)
+  Stormwind City (town/capital flag)
+  Stormwind Harbor (town/capital flag)
+  Stormwind Keep (building alias)
+  The Canals (building alias)
+  The Park (building alias)
+  The Slaughtered Lamb (building alias)
+  Trade District (building alias)
+  Valley Of Heroes (building alias)
+  Valley of Heroes (child area)
+  War Room (building alias)
+  Wizard's Sanctum (building alias)
+
+Stranglethorn Vale
+  Booty Bay (existing settlement)
+  Grom'gol Base Camp (existing settlement)
+  Rebel Camp (existing settlement)
+
+Swamp of Sorrows
+  Misty Reed Post (reviewed service camp or building)
+  Stonard (existing settlement)
+  The Harborage (existing settlement)
+
+Tanaris
+  Gadgetzan (existing settlement)
+  Gunstan's Post (reviewed service camp or building)
+  Steamwheedle Port (existing settlement)
+
+Teldrassil
+  Dolanaar (existing settlement)
+  Rut'theran Village (existing settlement)
+  Shadowglen (existing settlement)
+
+Terokkar Forest
+  Allerian Post (reviewed service camp or building)
+  Allerian Stronghold (existing settlement)
+  Blackwind Landing (reviewed service camp or building)
+  Refugee Caravan (reviewed service camp or building)
+  Sha'tari Base Camp (reviewed service camp or building)
+  Sha'tari Outpost (reviewed service camp or building)
+  Stonebreaker Camp (reviewed service camp or building)
+  Stonebreaker Hold (existing settlement)
+  Wayne's Refuge (reviewed service camp or building)
+
+The Barrens
+  Bael'dun Keep (reviewed service camp or building)
+  Camp Taurajo (existing settlement)
+  Crossroads (name alias)
+  Far Watch Post (reviewed service camp or building)
+  Grol'dom Farm (reviewed service camp or building)
+  Honor's Stand (town/capital flag)
+  Northwatch Hold (reviewed service camp or building)
+  Ratchet (existing settlement)
+  The Crossroads (existing settlement)
+  The Great Lift (town/capital flag)
+  The Mor'shan Rampart (town/capital flag)
+
+The Exodar
+  Seat of the Naaru (building alias)
+  The Crystal Hall (building alias)
+  The Exodar (town/capital flag)
+  The Vault of Lights (building alias)
+  Trader's Tier (building alias)
+
+The Hinterlands
+  Aerie Peak (existing settlement)
+  Quel'Danil Lodge (existing settlement)
+  Revantusk Village (existing settlement)
+  Shindigger's Camp (reviewed service camp or building)
+  Wildhammer Keep (reviewed service camp or building)
+
+The Storm Peaks
+  Argent Vanguard (existing settlement)
+  Bouldercrag's Refuge (existing settlement)
+  Brann's Base-Camp (reviewed service camp or building)
+  Brunnhildar Village (existing settlement)
+  Camp Tunka'lo (existing settlement)
+  Dun Niffelem (existing settlement)
+  Frosthold (existing settlement)
+  Grom'arsh Crash-Site (existing settlement)
+  K3 (existing settlement)
+
+Thousand Needles
+  Freewind Post (existing settlement)
+  Mirage Raceway (existing settlement)
+  Whitereach Post (reviewed service camp or building)
+
+Thunder Bluff
+  Elder Rise (child area)
+  Hunter Rise (child area)
+  Spirit Rise (child area)
+  The Pools of Vision (child area)
+  Thunder Bluff (town/capital flag)
+
+Tirisfal Glades
+  Brill (existing settlement)
+  Deathknell (existing settlement)
+  Gallows' End Tavern (reviewed service camp or building)
+  The Bulwark (existing settlement)
+
+Un'Goro Crater
+  Marshal's Refuge (existing settlement)
+
+Undercity
+  Canals (building alias)
+  Elevator (town/capital flag)
+  Magic Quarter (building alias)
+  Rogues' Quarter (building alias)
+  Royal Quarter (building alias)
+  Ruins of Lordaeron (building alias)
+  Sewers (building alias)
+  The Apothecarium (building alias)
+  Trade Quarter (building alias)
+  Undercity (town/capital flag)
+  War Quarter (building alias)
+
+Western Plaguelands
+  Chillwind Camp (existing settlement)
+  The Bulwark (existing settlement)
+
+Westfall
+  Furlbrow's Pumpkin Farm (reviewed service camp or building)
+  Saldean's Farm (reviewed service camp or building)
+  Sentinel Hill (existing settlement)
+
+Wetlands
+  Deepwater Tavern (reviewed service camp or building)
+  Menethil Harbor (existing settlement)
+  Menethil Keep (reviewed service camp or building)
+
+Winterspring
+  Everlook (existing settlement)
+  Starfall Village (existing settlement)
+
+Zangarmarsh
+  Cenarion Refuge (existing settlement)
+  Cenarion Watchpost (reviewed service camp or building)
+  Orebor Harborage (existing settlement)
+  Sporeggar (existing settlement)
+  Swamprat Post (existing settlement)
+  Telredor (existing settlement)
+  Zabra'jin (existing settlement)
+
+Zul'Drak
+  Argent Stand (name alias)
+  Crusader Forward Camp (reviewed service camp or building)
+  Ebon Watch (existing settlement)
+  Light's Breach (existing settlement)
+  The Argent Stand (existing settlement)
+  Zim'Torga (existing settlement)

@@ -1,0 +1,4 @@
+## Interface: 30300
+## Title: Uncounted
+## Notes: Hides shared floating world numbers including XP and potentially damage
+Uncounted.lua

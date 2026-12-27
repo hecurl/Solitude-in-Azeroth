@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: The Sound of Thousands
+## Notes: Lively streets, warm inns and quiet trails. /tsot
+## Version: 2.0.4
+## SavedVariables: TheSoundOfThousandsDB
+TheSoundOfThousands.lua

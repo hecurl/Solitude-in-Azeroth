@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: Seeling Night
+## Author: hecurl
+## Version: 1.0
+## Notes: A shifting dusk, a quiet dawn and one unusually dark hour each night. /seeling
+## SavedVariables: SeelingNightDB
+SeelingNight.lua

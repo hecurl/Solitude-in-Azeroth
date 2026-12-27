@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: HUD Nullifier
+## Notes: Fade the standard interface while exploring.
+## Version: 1.1
+## SavedVariablesPerCharacter: HUDNullifierSettings
+HUDNullifier.lua

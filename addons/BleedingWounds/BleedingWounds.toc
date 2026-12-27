@@ -1,0 +1,5 @@
+## Version: 2.3
+## Interface: 30300
+## Title: Bleeding Wounds
+## SavedVariablesPerCharacter: BloodyScreenDB
+BleedingWounds.lua

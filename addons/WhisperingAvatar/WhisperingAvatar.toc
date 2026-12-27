@@ -1,0 +1,19 @@
+## Interface: 30300
+## Title: Whispering Avatar
+## Notes: Shared memories, exploration and quiet farewells for Wrath 3.3.5a
+## Version: 6.4.2
+## SavedVariablesPerCharacter: TrailCompassDB, LittleLifeDB
+Atlas.lua
+Flights.lua
+Dungeons.lua
+Thoughts.lua
+TownData.lua
+Towns.lua
+QuietLove.lua
+Life.lua
+Compass.lua
+Discovery.lua
+LastGoodbye.lua
+Diary.lua
+
+Photo.lua
