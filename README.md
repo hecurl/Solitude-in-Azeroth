@@ -25,6 +25,3 @@ That’s why I made Solitude in Azeroth. The interface fades, the map leaves roo
 
 Close WoW and extract the [full collection](downloads/Solitude-in-Azeroth.zip?raw=1) into `Interface/AddOns`. Each addon gets its own folder.
 
-## License
-
-**© 2026 hecurl. All Rights Reserved.** You can play for free and customize the addons privately. Please share the official download link. Redistribution and publication of modified versions require prior written permission. Third-party licenses still apply. [Read the full terms](LICENSE).
