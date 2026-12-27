@@ -2,7 +2,7 @@
 
 **[Download ZIP](../../downloads/TheSoundOfThousands.zip?raw=1)** · [All addons](../../README.md) · [Quick guide](#quick-guide) · [Full guide](README.txt)
 
-Stop in Stormwind’s Trade District and listen. A pigeon flutters above the quiet murmur of the market. At dusk in Elwynn Forest, listen for blackbirds and owls.
+Pause among the autumn trees beneath misty mountains and listen. Bird calls carry through the forest, giving way to owls and crickets after dark. Back in the city, pigeons and sparrows mingle with the quiet murmur of the market.
 
 ![A traveler on a striped mount pauses among autumn trees beneath misty mountains](../../screenshots/TheSoundOfThousands/main.webp)
 
