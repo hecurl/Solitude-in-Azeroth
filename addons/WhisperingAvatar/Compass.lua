@@ -402,18 +402,10 @@ whisper:SetWidth(840)
 whisper:SetJustifyH("CENTER")
 whisper:Hide()
 local thoughtDuration=9.75
-local age,lastHint=10,-1000
-local nextAuto,automatic
+local age=10
 local thoughtZone
-local cycleStart=0
-local directionInterval,ambientInterval=300,1200
 local personalGap=180
-local function schedule()
- cycleStart=GetTime()
- nextAuto=cycleStart+directionInterval
-end
 local target,targetMap
-local thoughtPaused=false
 local exploring
 local function grouped()
  return (GetNumPartyMembers and GetNumPartyMembers()>0)
@@ -457,7 +449,7 @@ local combatFadeDuration=.8
 local function hideLine()
  combatFade,combatAlpha=nil,nil
  pendingLove,showingLove=nil,false
- personal,age,automatic=false,10,false
+ personal,age=false,10
  whisper:Hide()
 end
 addon.clearLine=hideLine
@@ -479,7 +471,6 @@ local function display(line,life,commit)
  if not commit then addon.remember(line) end
 end
 function addon.speak(line,commit)
- automatic=false
  display(line,true,commit)
 end
 local function quietThoughts()
@@ -490,30 +481,22 @@ local function quietThoughts()
  local quiet=not addon.enabled("hints") or not addon.enabled("compass") or addon.cinema or addon.inTown() or IsInInstance() or grouped()
   or UnitIsDeadOrGhost("player") or travelling() or atDestination()
  if quiet then
-  thoughtPaused=true
-  target,age,lastHint,automatic=nil,10,-1000,false
+  target,age=nil,10
   whisper:Hide()
- elseif thoughtPaused then
-  thoughtPaused=false
-  schedule()
  end
  return quiet
 end
-local function sense(auto,manualFlight,refresh)
+local function sense(manualFlight)
  if addon.photoActive then return end
  if quietThoughts() then return end
  if addon.reading or addon.unsafe() then return end
- if not refresh and age<thoughtDuration and automatic and not manualFlight then return end
  if IsInInstance() or UnitIsDeadOrGhost("player") or travelling() then return end
  if opened() then return end
- local now=GetTime()
- if not refresh and not manualFlight and now-lastHint<db.delay then return end
  sample(2)
  if quietThoughts() then return end
  target,targetMap=nil,map
  local text
  if not zone or not px then
-  if auto then return end
   text="I can't quite get my bearings here."
  else
   local best,direction,charted,flight,heading,placePoint,flightPoint
@@ -534,34 +517,18 @@ local function sense(auto,manualFlight,refresh)
     end
    end
   end
-  if not manualFlight then
-   local useAmbient=not flight and not best
-   -- Keep checking for new directions every five minutes, even while quiet.
-   if auto and useAmbient then
-    local due=math.max(cycleStart+ambientInterval,lastPopup+personalGap)
-    if now<due then
-     nextAuto=math.min(now+directionInterval,due)
-     return
-    end
-   end
-  end
   if flight then
    if not manualFlight then target=flightPoint end
    text=addon.flightThought(math.sqrt(flight)*zone.width/1.5,zone.width,heading,GetPlayerFacing(),manualFlight)
-   lastHint=now
   elseif manualFlight then
    text="I can't recall a flight path in this area."
   elseif not best then
    text=addon.ambientThought()
-   lastHint=now
   elseif charted then
    target=placePoint
    text=addon.thought(math.sqrt(best)*zone.width/1.5,zone.width,direction,GetPlayerFacing())
-   lastHint=now
   else text="I can't quite get my bearings here." end
  end
- if not refresh then schedule() end
- automatic=auto
  display(text,false)
 end
 local function showThought(dt)
@@ -598,28 +565,13 @@ local function showThought(dt)
  if target and age<thoughtDuration and (map~=targetMap or
     (target[3]==3 and not suggestFlight(target)) or
     (target[3]~=3 and finished(target))) then
-  age,lastHint=10,-1000
+  age=10
   target=nil
  end
  if UnitIsDeadOrGhost("player") or travelling() or IsInInstance() or opened() then age=10 end
- if db.intuition and db.auto and age>=thoughtDuration and GetTime()>=nextAuto then
-  if GetTime()-lastPopup<90 then schedule() return end
-  -- Delay a pending hint until the player can see it.
-  if not opened() and not IsInInstance() and not UnitIsDeadOrGhost("player")
-     and not travelling() and not UnitAffectingCombat("player")
-     then
-   -- Successful thoughts schedule five minutes themselves. Retry a failed
-   -- lookup soon instead of losing a full interval to missing map data.
-   nextAuto=GetTime()+15
-   sense(true)
-  else
-   nextAuto=GetTime()+3
-  end
- end
  if addon.unsafe() then age=10 end
  if not db.intuition or age>=thoughtDuration or opened() or UnitIsDeadOrGhost("player") then
   whisper:Hide()
-  automatic=false
   return
  end
  local alpha=math.min(1,age/.5,thoughtDuration-age)
@@ -634,12 +586,12 @@ function WhisperingAvatar_Area()
  areaUntil=GetTime()+5
 end
 BINDING_HEADER_ALITTLELIFE="Whispering Avatar"
-BINDING_NAME_ALITTLELIFE_SHOW="Refresh exploration thought"
+BINDING_NAME_ALITTLELIFE_SHOW="Map in words"
 function WhisperingAvatar_Show()
  if not db or not addon.enabled("compass") or not addon.enabled("hints") or UnitIsDeadOrGhost("player") or opened() then return end
  if not db.intuition then idle=0 return end
  if UnitAffectingCombat("player") then return end
- sense(false,false,true)
+ sense(false)
 end
 
 -- Temporarily use R in place of Reply, leaving saved bindings intact.
@@ -654,14 +606,14 @@ local function bindArea(enabled)
  local key,action="ALT-R","ALITTLELIFE_AREA"
  local saved=GetBindingAction(key)
  local want=enabled and not GetBindingKey(action) and
-  (available(saved) or saved=="ALITTLELIFE_SHOW")
+  available(saved)
  if areaBound and not want then
   ClearOverrideBindings(areaOwner)
   areaBound=false
  end
  if enabled and not areaBound and not GetBindingKey(action) then
   local current=GetBindingAction(key,true)
-  if want and (available(current) or current=="ALITTLELIFE_SHOW") then
+  if want and available(current) then
    SetOverrideBinding(areaOwner,false,key,action)
    areaBound=true
   elseif current~=action and not areaWarned then
@@ -679,7 +631,6 @@ local function bindKey()
  local key,action="R","ALITTLELIFE_SHOW"
  local bound=GetBindingAction(key)
  local custom=GetBindingKey(action)
- if custom=="ALT-R" then custom=nil end
  if not addon.enabled("compass") or not addon.enabled("hints") then
   if assigned then ClearOverrideBindings(owner) assigned=false end
   busy=false return
@@ -694,7 +645,7 @@ local function bindKey()
    SetOverrideBinding(owner,false,key,action)
    assigned=true
   elseif current~=action and not warned then
-   print("Whispering Avatar - R is in use. Choose Refresh exploration thought in Key Bindings or type /whisperingavatar show.")
+   print("Whispering Avatar - R is in use. Choose Map in words in Key Bindings or type /whisperingavatar show.")
    warned=true
   end
  end
@@ -867,7 +818,6 @@ f:SetScript("OnEvent",function(self,event,msg)
   if currentZone and currentZone~=thoughtZone then
    thoughtZone=currentZone
    exploring=nil
-   schedule()
   end
  end
  if db and (event=="PARTY_MEMBERS_CHANGED" or event=="RAID_ROSTER_UPDATE" or event=="PLAYER_DEAD" or event=="PLAYER_ALIVE" or event=="PLAYER_UNGHOST" or event=="PLAYER_UPDATE_RESTING" or event=="PLAYER_ENTERING_WORLD" or event:match("^ZONE_CHANGED")) then quietThoughts() end
@@ -878,7 +828,7 @@ f:SetScript("OnEvent",function(self,event,msg)
   if db and addon.enabled("compass") and msg and (msg==ERR_NEWTAXIPATH or msg==ERR_NEW_TAXI_PATH or msg=="New flight path discovered!") then learnNearby() end
   return
  end
- if event=="ZONE_CHANGED_NEW_AREA" or event=="PLAYER_ENTERING_WORLD" then hideLine() lastHint,target=-100,nil end
+ if event=="ZONE_CHANGED_NEW_AREA" or event=="PLAYER_ENTERING_WORLD" then hideLine() target=nil end
  if event=="PLAYER_LOGIN" then
   TrailCompassDB=TrailCompassDB or {sites=true,fog=true,range=1500,size=1,top=0}
   db=TrailCompassDB
@@ -904,10 +854,7 @@ f:SetScript("OnEvent",function(self,event,msg)
   db.unclearFlights=db.unclearFlights or {}
   db.learnedFlights=db.learnedFlights or {}
   db.intuition=true -- Also migrate characters who used the visual compass.
-  db.delay=db.delay or 15
   db.textSize=db.textSize or 28
-  if db.auto==nil then db.auto=true end
-  schedule()
   if db.fade==nil or db.hover then db.fade=true end
   db.hover=nil
   owner:RegisterEvent("UPDATE_BINDINGS")
@@ -951,7 +898,6 @@ local function thoughtStatus()
  if not addon.enabled("exploration") then reason="Exploration off. Use /whisperingavatar exploration on."
  elseif not addon.enabled("compass") then reason="Compass off. Use /whisperingavatar compass on."
  elseif not addon.enabled("hints") then reason="Hints off. Use /whisperingavatar hints on."
- elseif not db.auto then reason="automatic thoughts OFF; use /whisperingavatar auto on."
  elseif addon.inTown() then reason="paused in a town or resting area."
  elseif IsInInstance() then reason="paused inside an instance."
  elseif grouped() then reason="paused while in a party or raid."
@@ -977,15 +923,15 @@ local function thoughtStatus()
   end
  end
  if candidates==0 then
-  print(prefix.."no eligible destination; ambient thoughts active. Next navigation check in "..math.max(0,math.ceil((nextAuto or GetTime())-GetTime())).." seconds. "..completed.." known, "..filtered.." unverified. This does not confirm full zone completion.")
+  print(prefix.."no eligible destination. "..completed.." known, "..filtered.." unverified. This does not confirm full zone completion.")
  else
-  print(prefix..candidates.." eligible destinations; next check in "..math.max(0,math.ceil((nextAuto or GetTime())-GetTime())).." seconds.")
+  print(prefix..candidates.." eligible destinations. Use Map in words or /whisperingavatar show.")
  end
 end
 function addon.navigationHelp()
- print("/whisperingavatar - status, show, flight, visited, undo, history, ship, auto on/off")
- print("Toggles - auto, uncertain, flights, sites, fog")
- print("Settings - delay 15, textsize 28, size 1, top 0, reset")
+ print("/whisperingavatar - status, show, flight, visited, undo, history, ship")
+ print("Toggles - uncertain, flights, sites, fog")
+ print("Settings - textsize 28, size 1, top 0, reset")
 end
 function addon.navigationCommand(msg)
  local op,arg=msg:lower():match("^%s*(%a+)%s*(%S*)")
@@ -1008,7 +954,7 @@ function addon.navigationCommand(msg)
   local id=memoryKey(target)
   db.dismissed[id]=true
   db.lastDismissed=id
-  target,age,lastHint,automatic=nil,10,-1000,false
+  target,age=nil,10
   whisper:Hide()
   print("Whispering Avatar - destination remembered. Use /whisperingavatar undo to restore its hints.")
   return
@@ -1018,7 +964,6 @@ function addon.navigationCommand(msg)
   if not id then print("Whispering Avatar - no manual correction to undo.") return end
   db.dismissed[id]=nil
   db.lastDismissed=nil
-  lastHint=-1000
   print("Whispering Avatar - last manual correction removed.")
   return
  end
@@ -1045,7 +990,7 @@ function addon.navigationCommand(msg)
  end
  if op=="uncertain" then
   db.uncertain=not db.uncertain
-  age,lastHint=10,-1000
+  age=10
   whisper:Hide()
   print("Whispering Avatar - uncertain hints "..(db.uncertain and "on" or "off"))
   return
@@ -1054,19 +999,15 @@ function addon.navigationCommand(msg)
   ship=not ship
   age=10
   whisper:Hide()
-  if not ship then schedule() end
   print(ship and "Whispering Avatar - thoughts paused. Use /whisperingavatar ship again on arrival." or "Whispering Avatar - manual pause cleared.")
   return
  end
  if op=="flight" then
-  idle=0 sense(false,true)
+  idle=0 sense(true)
   return
  end
- if op=="auto" then
-  if arg=="on" then db.auto=true elseif arg=="off" then db.auto=false else db.auto=not db.auto end
-  if automatic then age=10 whisper:Hide() end
-  schedule()
-  print("Whispering Avatar - automatic thoughts "..(db.auto and "on" or "off"))
+ if op=="auto" or op=="delay" then
+  print("Whispering Avatar - Exploration is manual. Choose Map in words under Key Bindings > Whispering Avatar.")
   return
  end
  idle=0
@@ -1074,7 +1015,6 @@ function addon.navigationCommand(msg)
  elseif op=="fade" then
   db.fade=not db.fade
  elseif op=="flights" or op=="sites" or op=="fog" then db[op]=not db[op]
- elseif op=="delay" and n then db.delay=math.max(0,math.min(120,n))
  elseif op=="range" and n then db.range=math.min(10000,math.max(100,n))
  elseif op=="textsize" and n then db.textSize=math.min(64,math.max(16,n))
  elseif op=="size" and n then db.size=math.min(1.8,math.max(.5,n))
@@ -1083,8 +1023,7 @@ function addon.navigationCommand(msg)
   ship=false
   db.textSize=28
   db.uncertain=false
-  db.intuition,db.delay,db.auto=true,15,true
-  schedule()
+  db.intuition=true
   db.fade=true
   db.flights=true
   db.sites,db.fog,db.size,db.range,db.top=true,true,1,1500,0

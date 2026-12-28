@@ -12,7 +12,7 @@ Choose modules with `/whisperingavatar` and individual features in **Advanced Se
 
 ### Exploration - Navigation and hints
 
-Press **R** for a hint based on where you’re facing. The compass stays visible in ghost form.
+Press **R** for a hint based on where you’re facing. Turn and press again for a fresh direction. Exploration thoughts appear only on request. The compass stays visible in ghost form.
 
 > What's that up ahead?  
 > If I bear right a little, I might find it.  
@@ -45,6 +45,8 @@ In ghost form, line up the red cross with the gold pointer to face your body.
 > I can feel the ground under my feet again.  
 > Oh… I can breathe.  
 > I'd forgotten how warm it feels to be alive.
+
+Change the shortcut under **Esc → Key Bindings → Whispering Avatar → Map in words**.
 
 **Quick guide** · Press **R** for a hint or **Alt+R** for the area name and compass. Check `/whisperingavatar status` if hints are silent.
 

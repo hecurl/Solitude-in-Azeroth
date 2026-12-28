@@ -544,7 +544,7 @@ local main={
  {"diary","Diary","Weekly pages and saved memories"}
 }
 local switches={
- {"compass","Navigation","Thought guidance and compass"},{"hints","Hints","Directional thoughts"},
+ {"compass","Navigation","Thought guidance and compass"},{"hints","Hints","Map in words (default R)"},
  {"area","Area names","Alt+R with compass, map name"},{"discovery","Discovery","Remember discoveries"},
  {"wishes","Little Wishes","Wishes and reminders"},{"heart","Mortal Heart","Close calls and death sites"},
  {"names","Private Names","Nicknames for familiar places"},{"voice","Reflections","Includes Quiet Company"},

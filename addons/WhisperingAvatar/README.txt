@@ -1,4 +1,4 @@
-WHISPERING AVATAR 6.4.3  /  WoW 3.3.5a
+WHISPERING AVATAR 6.4.4  /  WoW 3.3.5a
 Replace the entire WhisperingAvatar folder while WoW is closed. Keep WTF.
 For screenshots, wait for the login greeting to end and close your map.
 Stand alone outdoors out of combat. Repeat a thought command to reroll.
@@ -41,7 +41,6 @@ paths and manual corrections still work. Diary can still record a discovery
 without adding it to exploration history.
 
 Characters use thought guidance while alive, with a compass in ghost form.
-Your automatic hint setting is preserved.
 
 The following advanced features are included.
 
@@ -75,7 +74,8 @@ protect the archive. There is no online service or generated live text.
 
 WHISPERING AVATAR
 
-Press R for a fresh exploration thought.
+Press R for a fresh exploration thought. Turn and press again to update it.
+Change R under Esc > Key Bindings > Whispering Avatar > Map in words.
 Press Alt+R to show your area above the compass for five seconds. If the keys are already
 in use, choose your own keys in Key Bindings. See Install.txt for upgrades.
 
@@ -108,9 +108,6 @@ Navigation and memories
 /whisperingavatar undo          Undo the last manual visit correction.
 /whisperingavatar history       Show exploration counts and flight map sync status.
 /whisperingavatar ship          Pause thoughts for travel. Repeat to resume.
-/whisperingavatar auto          Toggle automatic exploration hints.
-/whisperingavatar auto on       Enable automatic exploration hints.
-/whisperingavatar auto off      Stop automatic exploration hints. R still works.
 
 Toggles
 Run the same command again to reverse each setting.
@@ -121,8 +118,6 @@ Run the same command again to reverse each setting.
 
 Numbers and defaults
 Replace the example number with your preferred value.
-/whisperingavatar delay 15      Hint cooldown in seconds, 0 to 120. R bypasses it.
-                                  This does not set the automatic thought interval.
 /whisperingavatar textsize 28   Thought and scene text size, 16 to 64.
 /whisperingavatar size 1        Compass scale, 0.5 to 1.8.
 /whisperingavatar top 0         Distance below the top edge, 0 to 400.
@@ -130,10 +125,10 @@ Replace the example number with your preferred value.
                                   the manual travel pause. Memories and /whisperingavatar switches stay.
 
 How thoughts work
-Personal thoughts can appear in towns and completed zones. Direction and flight hints
-run every 5 minutes. With no available destination, reflections run every
-20 minutes. Personal thoughts wait at least 3 minutes after a line. Direction
-hints keep their 90-second minimum gap. Compassion has a 40–80 minute cooldown.
+Personal thoughts can appear in towns and completed zones. Exploration hints,
+flight directions and fallback reflections appear only on request.
+Personal thoughts wait at least 3 minutes after a line.
+Compassion has a 40–80 minute cooldown.
 No thoughts in groups, instances, combat, death, ghost form, on a taxi,
 while flying, on detected ships or with the map open. /whisperingavatar ship toggles
 a manual travel pause. The ghost compass still points toward the body.

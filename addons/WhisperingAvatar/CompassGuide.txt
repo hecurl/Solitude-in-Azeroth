@@ -1,4 +1,4 @@
-Whispering Avatar 6.4.3 | ChromieCraft / WoW 3.3.5a
+Whispering Avatar 6.4.4 | ChromieCraft / WoW 3.3.5a
 
 Installation
 Close WoW and replace Interface\AddOns\WhisperingAvatar with this folder.
@@ -9,7 +9,7 @@ Thought navigation
 R or /whisperingavatar show refreshes the exploration thought using your current
 position and character facing. The camera alone does not change facing.
 R bypasses the old manual cooldown so turning and pressing again updates
-the relative direction immediately. It does not restart the automatic timer.
+the relative direction immediately.
 Nearby destinations use ahead, behind, left, right and diagonal directions.
 Destinations at least one quarter of the zone width away include a compass
 direction AND a current relative direction. For example:
@@ -19,10 +19,7 @@ These are direct bearings, not safe paths or floor-aware navigation.
 Thoughts remain silent while the map is open, in towns, groups, instances,
 while dead, on flights or detected ships, and at exploration destinations.
 R also waits during combat.
-Automatic direction thoughts use five minutes; ambient reflections use twenty
-minutes when no eligible destinations remain. Leaving a paused location starts a fresh five-minute
-wait for directions, or twenty minutes in ambient mode. Missing-location checks
-retry after 15 seconds.
+Use Esc > Key Bindings > Whispering Avatar > Map in words to change R.
 
 Compass and area name
 Alt+R shows your current place above a live compass for five seconds.
@@ -31,13 +28,10 @@ The world map shows your current area while open.
 In ghost form the compass stays visible. The red cross points toward your
 body when the game supplies its position.
 R requests a thought. Assign Show area and compass in Key Bindings if Alt+R is in use.
-Your automatic hint setting is preserved.
 
 Useful commands
-/whisperingavatar status       Show pause reason, available targets or countdown
+/whisperingavatar status       Show pause reason, available targets
 /whisperingavatar show         Refresh the current exploration thought (same as R)
-/whisperingavatar auto on      Enable automatic thoughts
-/whisperingavatar auto off     Disable automatic thoughts
 /whisperingavatar visited      Dismiss the last suggested destination in this zone
 /whisperingavatar undo         Undo the latest manual dismissal
 /whisperingavatar history      Show recorded visit and flight-map counts
@@ -87,8 +81,7 @@ Ambient reflections (4.14)
 120 new lines: 40 about animals, 40 about nature, and 40 about surroundings
 and quiet everyday moments. When the current supported map has a valid
 player position but no eligible destination or flight hint, these replace
-the old silent automatic check and generic R response. Automatic reflections
-use a twenty-minute schedule. R immediately requests a fresh one.
+the usual directions when you request a thought.
 They share the expanded 240-line shuffle bag described below.
 Existing town, group, combat, instance, and travel pauses remain.
 When a destination becomes eligible again, directional hints take priority.
@@ -113,19 +106,3 @@ Four lines restored from earlier conversation work on 2026-11-15:
 The remaining new lines were written for this update. No quotation from the
 separate poems/essays collections was used without confirming its provenance.
 
-Ambient interval (4.16)
-Automatic ambient reflections are now twenty minutes apart. On switching from
-navigation to ambient mode, the current interval extends to twenty minutes
-from its start; the first ambient popup is not shown at the five-minute check.
-R can still request an immediate thought without restarting that interval.
-The addon checks for new directions every five minutes even in ambient mode.
-All existing pause conditions and saved exploration history are preserved.
-
-Bug fixes (4.17)
-R-requested popups now stop when combat starts,
-matching automatic popup suppression. Entering a different zone resets the
-navigation cadence to five minutes, rather than carrying over the previous
-zone's twenty-minute ambient delay. If no eligible targets exist there, it
-switches to the twenty-minute ambient interval as before. Same-zone transitions
-do not reset the cadence just because a loading event fires.
-Validation used a Lua 5.1 simulated client, not a live WoW client.

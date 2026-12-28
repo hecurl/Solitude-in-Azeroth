@@ -1,4 +1,4 @@
-WHISPERING AVATAR 6.4.3  /  WoW 3.3.5a
+WHISPERING AVATAR 6.4.4  /  WoW 3.3.5a
 
 Exit the game. Replace the WhisperingAvatar folder in Interface/AddOns with
 the complete folder from this ZIP. Keep your WTF folder and saved variables.
