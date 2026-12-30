@@ -1,4 +1,4 @@
-WHISPERING AVATAR 6.4.8  /  WoW 3.3.5a
+WHISPERING AVATAR 6.4.9  /  WoW 3.3.5a
 Replace the entire WhisperingAvatar folder while WoW is closed. Keep WTF.
 For screenshots, wait for the login greeting to end and close your map.
 Stand alone outdoors out of combat. Repeat a thought command to reroll.
@@ -75,9 +75,8 @@ WHISPERING AVATAR
 
 Press R for a fresh exploration thought. Turn and press again to update it.
 Change R under Esc > Key Bindings > Whispering Avatar > Map in words.
-Press Alt+R to show your area above the compass for five seconds.
-With the world map open, your place name stays visible. Alt+R shows the live
-compass for five seconds without changing the map. If the keys are already
+Your current place and live compass stay visible while the world map is open.
+With the map closed, press Alt+R to show both for five seconds. If the keys are already
 in use, choose your own keys in Key Bindings. See Install.txt for upgrades.
 
 Settings and previews

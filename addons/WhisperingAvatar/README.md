@@ -22,7 +22,7 @@ Press **R** for a hint based on where you’re facing. Turn and press again for 
 
 ### Exploration - Area names and discovery
 
-Press **Alt + R** to show your current place above a compass for five seconds. With the world map open, your current place stays visible even when you browse another zone. Press **Alt + R** to see which way you’re facing without closing the map. Press again to restart the timer. The addon remembers places you discover.
+Open the world map to see your current place above a live compass. Both stay visible until you close the map, even while you browse another zone. With the map closed, press **Alt + R** to show both for five seconds. Press again to restart the timer. The addon remembers places you discover.
 
 ![Azuremyst Isle displayed at the top of the screen](../../screenshots/WhisperingAvatar/area-name.webp)
 

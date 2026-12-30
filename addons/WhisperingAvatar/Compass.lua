@@ -591,7 +591,7 @@ BINDING_NAME_ALITTLELIFE_AREA="Show area and compass"
 function WhisperingAvatar_Area()
  if not db or not addon.enabled("compass") or not addon.enabled("area") then return end
  updateName()
- areaUntil=GetTime()+5
+ areaUntil=opened() and 0 or GetTime()+5
 end
 BINDING_HEADER_ALITTLELIFE="Whispering Avatar"
 BINDING_NAME_ALITTLELIFE_SHOW="Map in words"
@@ -676,11 +676,10 @@ local function draw(dt)
  local visible=addon.enabled("area") and (onMap or left>0)
  if visible then title:Show() else title:Hide() end
  fadeName(dt,visible)
- local manual=visible and left>0
- local opacity=manual and 1 or 0
- if manual and left<1 then
+ local opacity=visible and 1 or 0
+ if visible and not onMap and left<1 then
   opacity=left*left*(3-2*left)
-  if not onMap then title:SetAlpha(progress*progress*(3-2*progress)*opacity) end
+  title:SetAlpha(progress*progress*(3-2*progress)*opacity)
  end
  strip:SetAlpha(ghost and 1 or opacity)
  showThought(dt)
@@ -787,7 +786,7 @@ local elapsed,sincePos,sinceScan=0,1,10
 -- Fullscreen maps can hide UIParent, so temporarily detach this click-through frame.
 local function mapMode(active)
  if not db then return end
- if active then hideLine() else title:Hide() end
+ if active then areaUntil=0 updateName() hideLine() else title:Hide() end
  f.overMap=active
  if active then
   f:SetParent(nil)

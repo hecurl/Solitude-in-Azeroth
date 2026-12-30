@@ -521,7 +521,7 @@ local main={
 }
 local switches={
  {"compass","Navigation","Thought guidance and compass"},{"hints","Hints","Map in words (default R)"},
- {"area","Area names","Alt+R with compass, map name"},{"discovery","Discovery","Remember discoveries"},
+ {"area","Area names","Place and compass on map or Alt+R"},{"discovery","Discovery","Remember discoveries"},
  {"wishes","Little Wishes","Wishes and reminders"},{"heart","Mortal Heart","Close calls and death sites"},
  {"voice","Reflections","Includes Quiet Company"},
  {"seasons","Passing Seasons","Calendar reflections"},{"compassion","Compassion","Tender thoughts"},
