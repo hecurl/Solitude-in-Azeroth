@@ -445,7 +445,7 @@ local function atDestination()
 end
 local pendingLove,showingLove
 local combatFade,combatAlpha
-local combatFadeDuration=.8
+local combatFadeDuration=1.5
 local function hideLine()
  combatFade,combatAlpha=nil,nil
  pendingLove,showingLove=nil,false
@@ -473,7 +473,18 @@ end
 function addon.speak(line,commit)
  display(line,true,commit)
 end
+local function beginCombatFade()
+ if not combatFade and whisper:IsShown() then
+  combatFade,combatAlpha=0,whisper:GetAlpha()
+  pendingLove=nil
+ end
+end
 local function quietThoughts()
+ -- Roster and resting events can run before the next animation frame.
+ if combatFade or UnitAffectingCombat("player") then
+  beginCombatFade()
+  return true
+ end
  if personal then
   if addon.unsafe() or addon.cinema or not addon.activeLife() or (showingLove and not addon.enabled("love")) or UnitIsAFK("player") then hideLine() end
   return true
@@ -536,10 +547,7 @@ local function showThought(dt)
  -- Finish an interrupted thought gently, even if combat ends during the fade.
  -- Capture the current opacity so an interruption during fade-in never flashes.
  if combatFade or UnitAffectingCombat("player") then
-  if not combatFade and whisper:IsShown() then
-   combatFade,combatAlpha=0,whisper:GetAlpha()
-   pendingLove=nil
-  end
+  beginCombatFade()
   if combatFade then
    combatFade=combatFade+dt
    local progress=math.min(1,combatFade/combatFadeDuration)
@@ -581,7 +589,7 @@ end
 local areaUntil=0
 BINDING_NAME_ALITTLELIFE_AREA="Show area and compass"
 function WhisperingAvatar_Area()
- if not db or not addon.enabled("compass") or not addon.enabled("area") or opened() then return end
+ if not db or not addon.enabled("compass") or not addon.enabled("area") then return end
  updateName()
  areaUntil=GetTime()+5
 end
@@ -668,11 +676,11 @@ local function draw(dt)
  local visible=addon.enabled("area") and (onMap or left>0)
  if visible then title:Show() else title:Hide() end
  fadeName(dt,visible)
- local manual=visible and not onMap and left>0
+ local manual=visible and left>0
  local opacity=manual and 1 or 0
  if manual and left<1 then
   opacity=left*left*(3-2*left)
-  title:SetAlpha(progress*progress*(3-2*progress)*opacity)
+  if not onMap then title:SetAlpha(progress*progress*(3-2*progress)*opacity) end
  end
  strip:SetAlpha(ghost and 1 or opacity)
  showThought(dt)
@@ -779,7 +787,7 @@ local elapsed,sincePos,sinceScan=0,1,10
 -- Fullscreen maps can hide UIParent, so temporarily detach this click-through frame.
 local function mapMode(active)
  if not db then return end
- if active then areaUntil=0 hideLine() else title:Hide() end
+ if active then hideLine() else title:Hide() end
  f.overMap=active
  if active then
   f:SetParent(nil)
@@ -791,6 +799,7 @@ local function mapMode(active)
  layout()
  sinceScan,sincePos=10,1
 end
+f:RegisterEvent("PLAYER_REGEN_DISABLED")
 f:RegisterEvent("DISPLAY_SIZE_CHANGED")
 f:RegisterEvent("UI_SCALE_CHANGED")
 f:RegisterEvent("PLAYER_LOGIN")
@@ -808,6 +817,7 @@ f:RegisterEvent("TAXIMAP_OPENED")
 f:RegisterEvent("CHAT_MSG_SYSTEM")
 f:RegisterEvent("UI_INFO_MESSAGE")
 f:SetScript("OnEvent",function(self,event,msg)
+ if event=="PLAYER_REGEN_DISABLED" then beginCombatFade() return end
  if event=="DISPLAY_SIZE_CHANGED" or event=="UI_SCALE_CHANGED" then
   if db then layout() end
   return

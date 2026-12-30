@@ -22,7 +22,7 @@ Press **R** for a hint based on where you’re facing. Turn and press again for 
 
 ### Exploration - Area names and discovery
 
-Press **Alt + R** to show your current place above a compass for five seconds. Press again to restart the timer. The addon remembers places you discover.
+Press **Alt + R** to show your current place above a compass for five seconds. With the world map open, your current place stays visible even when you browse another zone. Press **Alt + R** to see which way you’re facing without closing the map. Press again to restart the timer. The addon remembers places you discover.
 
 ![Azuremyst Isle displayed at the top of the screen](../../screenshots/WhisperingAvatar/area-name.webp)
 
@@ -48,13 +48,13 @@ In ghost form, line up the red cross with the gold pointer to face your body.
 
 Change the shortcut under **Esc → Key Bindings → Whispering Avatar → Map in words**.
 
-**Quick guide** · Press **R** for a hint or **Alt+R** for the area name and compass. Check `/whisperingavatar status` if hints are silent.
+**Quick guide** · Press **R** for a hint or **Alt+R** for the area name and compass. When combat starts, visible thoughts fade out over 1.5 seconds. Check `/whisperingavatar status` if hints are silent.
 
 <img src="../../screenshots/WhisperingAvatar/section-divider.svg" width="100%" height="50" alt="">
 
 ## Personality
 
-[Little Wishes](#personality---little-wishes) · [Private Names](#personality---private-names) · [Mortal Heart](#personality---mortal-heart) · [Reflections](#personality---reflections) · [Passing Seasons](#personality---passing-seasons) · [Compassion](#personality---compassion) · [Greeting](#personality---greeting) · [Farewell](#personality---farewell)
+[Little Wishes](#personality---little-wishes) · [Mortal Heart](#personality---mortal-heart) · [Reflections](#personality---reflections) · [Passing Seasons](#personality---passing-seasons) · [Compassion](#personality---compassion) · [Greeting](#personality---greeting) · [Farewell](#personality---farewell)
 
 ### Personality - Little Wishes
 
@@ -63,16 +63,6 @@ After 2–6 hours of quiet play, your character may share one of 40 wishes. Ther
 > I'd like to go back to Elwynn one day.  
 > I feel like looking for skipping stones by a lake.  
 > I'd like to stop halfway across a bridge for once.
-
-<img src="../../screenshots/WhisperingAvatar/feature-divider.svg" width="100%" height="20" alt="">
-
-### Personality - Private Names
-
-Familiar places can earn nicknames that only you and your character know.
-
-> I think I'll call this place ‘Our little corner’. Just between us.  
-> The looking glass… I'd know it anywhere.  
-> The quiet trees… It still suits the place.
 
 <img src="../../screenshots/WhisperingAvatar/feature-divider.svg" width="100%" height="20" alt="">
 
@@ -118,7 +108,7 @@ Healing another player or noticing an injured animal can prompt a thought.
 
 ### Personality - Greeting
 
-Your character greets you as the world fades in at login.
+Your character greets you as the world fades in at login. You can start walking right away. The greeting and fade continue until they finish or combat begins.
 
 > I know that footstep.  
 > I had another dream I can't remember.  

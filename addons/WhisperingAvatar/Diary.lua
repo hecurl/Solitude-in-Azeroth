@@ -93,8 +93,6 @@ local lines={
  discover={"I want to write this name down while it's still new to me. %s.",
  "We found %s. I tried saying the name to myself to see how it sounded.",
  "We discovered %s. One day it may be as familiar to me as my own hands."},
- familiar={"We went back to %s. I like having a name for it that belongs to us.",
- "I caught myself calling it %s again. I think that name will stick."},
  away={"Some days went by between our walks. I noticed how easily we fell into step again.",
  "There was a gap between our days together. I like the way we can begin again."},
  walk={"We spent time in %s. I keep coming back to it in my thoughts.",
@@ -112,7 +110,6 @@ local function compose(w)
   parts[#parts+1]=string.format(choose(k,lines[k]),v or "")
  end
  if w.discover then add("discover",w.discover)
- elseif w.familiar then add("familiar",w.familiar)
  elseif w.silence then add("silence",w.silence)
  elseif place then add("walk",place) end
  local choices={}
@@ -248,9 +245,6 @@ local function tick(dt)
   w.active=w.active+dt
   if quiet>=180 then w.silence=GetSubZoneText()~="" and GetSubZoneText() or z end
   w.places[z]=(w.places[z] or 0)+dt
-  local sub=GetSubZoneText() or ""
-  local p=LittleLifeDB.places[z.."|"..sub]
-  if p and p.name then w.familiar=p.name end
   if now>=w.due and w.active>=1200 and quiet>=12 and A.ready(true)
     and not (WhisperingAvatarSettings and WhisperingAvatarSettings:IsShown())
     and not (GameMenuFrame and GameMenuFrame:IsShown()) and not (GetCurrentKeyBoardFocus and GetCurrentKeyBoardFocus()) then

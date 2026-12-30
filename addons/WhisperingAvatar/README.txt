@@ -1,4 +1,4 @@
-WHISPERING AVATAR 6.4.4  /  WoW 3.3.5a
+WHISPERING AVATAR 6.4.8  /  WoW 3.3.5a
 Replace the entire WhisperingAvatar folder while WoW is closed. Keep WTF.
 For screenshots, wait for the login greeting to end and close your map.
 Stand alone outdoors out of combat. Repeat a thought command to reroll.
@@ -8,7 +8,6 @@ Lines stay for 20 seconds. Samples do not add memories or advance events.
 /whisperingavatar photo hints        Sample direction, not a live destination.
 /whisperingavatar photo area         Area and compass for 5 seconds (Alt+R).
 /whisperingavatar photo wishes       Little Wishes
-/whisperingavatar photo names        Private Names for the current terrain
 /whisperingavatar photo reflections  Reflections and Quiet Company
 /whisperingavatar photo seasons      Passing Seasons for this calendar season
 /whisperingavatar photo compassion   Compassion
@@ -29,7 +28,7 @@ Advanced Settings expands the individual feature switches.
 Their choices stay saved when a main module is off.
 Existing settings and memories carry forward. Previously disabled features stay off.
 Diary can observe healing, animals, deaths, close calls, places and stillness
-while spoken thoughts are off. Existing personal names remain available.
+while spoken thoughts are off.
 Affection can speak and give its rare farewell with Personality disabled.
 The Scenes and Farewell advanced choices also apply to affectionate farewells.
 
@@ -76,7 +75,9 @@ WHISPERING AVATAR
 
 Press R for a fresh exploration thought. Turn and press again to update it.
 Change R under Esc > Key Bindings > Whispering Avatar > Map in words.
-Press Alt+R to show your area above the compass for five seconds. If the keys are already
+Press Alt+R to show your area above the compass for five seconds.
+With the world map open, your place name stays visible. Alt+R shows the live
+compass for five seconds without changing the map. If the keys are already
 in use, choose your own keys in Key Bindings. See Install.txt for upgrades.
 
 Settings and previews
@@ -96,7 +97,7 @@ Main module commands
 
 Advanced feature commands
 Use /whisperingavatar followed by one name and on or off.
-compass, hints, area, discovery, wishes, heart, names, voice,
+compass, hints, area, discovery, wishes, heart, voice,
 seasons, compassion, goodbye, greeting, farewell.
 
 Navigation and memories
@@ -152,13 +153,11 @@ Growing Older Together uses total character playtime, requested once when
 available (the client may print it), then tracks online time. Voice and
 independent preferences share a 60–120 minute timer. Rare lines take 40–100
 hours of quiet play. Personal timers pause while AFK or interrupted.
-Private Names can develop after three visits to the same named subzone,
-at least ten minutes apart, with a stay of 25 seconds on a later visit.
 Memories are saved separately for each character.
 
 A Quiet Ending uses the normal logout or quit countdown. Instant logout
 in a rested area gives no time for a farewell. The addon never delays logout.
-Moving ends the login scene. Cancelling logout restores camera and sound.
+The login scene continues while moving. Cancelling logout restores camera and sound.
 No generated messages go to public chat.
 
 A QUIET LOVE   /   5.2
@@ -182,4 +181,4 @@ An interrupted affectionate thought remains eligible if it was visible for
 less than 1.5 seconds. The next attempt respects normal popup spacing.
 The special farewell still requires a logout countdown.
 
-6.4.3: Visible thoughts fade out over 0.8 seconds when combat starts.
+Visible thoughts fade out over 1.5 seconds when combat starts.

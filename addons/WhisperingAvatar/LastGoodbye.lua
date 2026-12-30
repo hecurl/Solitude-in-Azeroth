@@ -627,7 +627,7 @@ f:SetScript("OnUpdate",function()
  local now=GetTime()
  local t=now-started
  if intro then
-  if t>=20 or UnitAffectingCombat("player") or (GetUnitSpeed and GetUnitSpeed("player")>0) then
+  if t>=20 or UnitAffectingCombat("player") then
    restore()
    return
   end
@@ -682,8 +682,7 @@ f:SetScript("OnEvent",function(self,event)
   if entered then return end
   entered=true
   if type(LastGoodbyeDB)~="table" then LastGoodbyeDB={} end
-  if not A.enabled("greeting") or not allowed() or (UIParent.IsVisible and not UIParent:IsVisible()) or UnitAffectingCombat("player") or UnitIsDeadOrGhost("player") or
-     (GetUnitSpeed and GetUnitSpeed("player")>0) then
+  if not A.enabled("greeting") or not allowed() or (UIParent.IsVisible and not UIParent:IsVisible()) or UnitAffectingCombat("player") or UnitIsDeadOrGhost("player") then
    LastGoodbyeDB.away=nil
    return
   end

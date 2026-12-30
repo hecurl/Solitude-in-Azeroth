@@ -8,7 +8,7 @@ local function place()
  return z,s,z.."|"..s
 end
 local groups={compass="exploration",hints="exploration",area="exploration",discovery="exploration",
- life="personality",wishes="personality",heart="personality",names="personality",voice="personality",
+ life="personality",wishes="personality",heart="personality",voice="personality",
  goodbye="personality",greeting="personality",farewell="personality",seasons="personality",compassion="personality",
  love="affection"}
 function A.option(k)
@@ -217,12 +217,6 @@ local function offer()
  end
  return options
 end
-local names={
- lake={"Our little lake","The looking glass"},sea={"Our far shore","The edge of everything"},
- hill={"Our little hill","The windy step"},woods={"Our green room","The quiet trees"},
- cave={"The hollow","The long dark"},road={"Our little corner","The long way home"},
- town={"Our resting place","A second home"},fear={"That dreadful place","The place I held my breath"}
-}
 local voices={
  {"I hope you don't mind if I walk a little slowly.","I wonder what you see when you look at me.","I'm still learning which way you like to go.","I think I like travelling with you."},
  {"I knew we'd get sidetracked. I rather hoped we would.","I don't mind getting lost with you.","We've found some lovely places by accident.","I'm getting used to the sound of our steps."},
@@ -326,10 +320,8 @@ local function tick(dt)
    local p=D.places[k] or {}
    D.places[k]=p
    if not p.visit or time()-p.visit>=600 then
-    p.visits=(p.visits or 0)+1
     p.visit=time()
     p.returned=p.death and time()-p.death>600 or nil
-    p.say=p.name and true or nil
    end
   end
  end
@@ -416,18 +408,6 @@ local function tick(dt)
    say(pick(wishes[id][1]))
    if id=="sit" then still=0 end
   else D.want=t+30 end
- elseif A.enabled("names") and stay>=25 and s~="" and not p.name and (p.visits or 0)>=3 and t>=D.nameAt then
-  local pool=names[p.death and "fear" or town and "town" or kind]
-  local taken={}
-  for _,other in pairs(D.places) do if other.name then taken[other.name]=true end end
-  local free={}
-  for _,n in ipairs(pool) do if not taken[n] then free[#free+1]=n end end
-  p.name=#free>0 and pick(free) or "Our "..s
-  say("I think I'll call this place ‘"..p.name.."’. Just between us.")
-  D.nameAt=t+3600
- elseif A.enabled("names") and p.say and stay>=8 and t>=D.nameAt then
-  say(p.name.."… "..pick({"Here we are again.","I'd know it anywhere.","It still suits the place."}))
-  p.say=nil D.nameAt=t+1800
  elseif (love or A.enabled("voice")) and t>=D.voice then
   local level=stage()
   local line
@@ -452,7 +432,6 @@ end
 function A.story(intro)
  if not A.activeLife() then return end
  local z,s,k,kind,town=here()
- local p=D.places[k]
  local ending=A.enabled("wishes") and D.ending
  if not intro and ending and ending.key==k and (wishes[ending.id][5] or matches(ending.id,z,s,kind)) then
   return wishes[ending.id][4],function() D.ending=nil end
@@ -468,9 +447,6 @@ function A.story(intro)
   local line,commit=A.loveFarewell(D.affection)
   if line then return line,commit,true end
  end
- if A.enabled("names") and p and p.name and rand(2)==1 then
-  return p.name..(intro and "… I was hoping we'd wake up here." or "… Let's sleep here tonight.")
- end
  if not A.enabled("voice") or intro or rand(4)==1 then return end
  if IsResting() then return pick({"A roof, a little warmth… I'll sleep well here.","I think I'll leave my boots by the door.","It's lovely to have somewhere to put my head.","I might sleep late tomorrow."}) end
  if kind=="lake" or kind=="sea" then return pick({"I like the sound of water at night.","I'll listen to the water until I fall asleep.","This is a lovely place to spend the night."}) end
@@ -483,7 +459,7 @@ local low=false
 for _,event in ipairs({"PLAYER_LOGIN","PLAYER_ENTERING_WORLD","TIME_PLAYED_MSG","UNIT_HEALTH","PLAYER_DEAD","PLAYER_REGEN_ENABLED","PLAYER_REGEN_DISABLED","PLAYER_LOGOUT","PARTY_MEMBERS_CHANGED","RAID_ROSTER_UPDATE"}) do driver:RegisterEvent(event) end
 driver:SetScript("OnEvent",function(_,event,arg)
  if event=="PLAYER_LOGIN" then
-  local defaults={drawn={},clock=0,played=0,places={},done={},recent={},want=rand(3600,10800),voice=rand(1800,3600),rare=rand(72000,180000),nameAt=0}
+  local defaults={drawn={},clock=0,played=0,places={},done={},recent={},want=rand(3600,10800),voice=rand(1800,3600),rare=rand(72000,180000)}
   if type(LittleLifeDB)~="table" then LittleLifeDB={} end
   D=LittleLifeDB
   for key,value in pairs(defaults) do
@@ -547,7 +523,7 @@ local switches={
  {"compass","Navigation","Thought guidance and compass"},{"hints","Hints","Map in words (default R)"},
  {"area","Area names","Alt+R with compass, map name"},{"discovery","Discovery","Remember discoveries"},
  {"wishes","Little Wishes","Wishes and reminders"},{"heart","Mortal Heart","Close calls and death sites"},
- {"names","Private Names","Nicknames for familiar places"},{"voice","Reflections","Includes Quiet Company"},
+ {"voice","Reflections","Includes Quiet Company"},
  {"seasons","Passing Seasons","Calendar reflections"},{"compassion","Compassion","Tender thoughts"},
  {"goodbye","Scenes","Greeting and farewell effects"},{"greeting","Greeting","Login scene"},
  {"farewell","Farewell","Logout scene"}
@@ -609,7 +585,7 @@ local function menu()
  details:Hide()
  label(details,"Feature choices pause with their main module.",21,-5,"GameFontHighlightSmall")
  for i,row in ipairs(switches) do
-  check(details,row,20+math.floor((i-1)/7)*235,-30-((i-1)%7)*32)
+  check(details,row,20+math.floor((i-1)/6)*235,-30-((i-1)%6)*32)
  end
  local expand=CreateFrame("Button",nil,panel,"UIPanelButtonTemplate")
  expand:SetSize(170,24) expand:SetPoint("TOPLEFT",22,-224)
@@ -660,4 +636,4 @@ SlashCmdList.WHISPERINGAVATAR=function(msg)
  print("Use /whisperingavatar "..key.." on or /whisperingavatar "..key.." off")
 end
 
-A.photoLife={wishes=wishes,names=names,here=here,voices=voices,company=company,will=will,rare=rare}
+A.photoLife={wishes=wishes,voices=voices,company=company,will=will,rare=rare}

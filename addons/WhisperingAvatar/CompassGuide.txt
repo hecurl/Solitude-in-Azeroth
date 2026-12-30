@@ -1,4 +1,4 @@
-Whispering Avatar 6.4.4 | ChromieCraft / WoW 3.3.5a
+Whispering Avatar 6.4.8 | ChromieCraft / WoW 3.3.5a
 
 Installation
 Close WoW and replace Interface\AddOns\WhisperingAvatar with this folder.
@@ -24,7 +24,8 @@ Use Esc > Key Bindings > Whispering Avatar > Map in words to change R.
 Compass and area name
 Alt+R shows your current place above a live compass for five seconds.
 Press it again to restart the timer. Turn to line up a direction with the gold pointer.
-The world map shows your current area while open.
+The world map keeps your actual location visible, even when browsing another zone.
+Press Alt+R with the map open to show your facing for five seconds.
 In ghost form the compass stays visible. The red cross points toward your
 body when the game supplies its position.
 R requests a thought. Assign Show area and compass in Key Bindings if Alt+R is in use.

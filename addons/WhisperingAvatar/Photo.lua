@@ -28,19 +28,13 @@ timer:SetScript("OnUpdate",function(_,dt)
 end)
 function A.photo(key)
  if key=="off" then stop() return end
- if key=="names" then
-  local z,s,k,kind,town=life.here()
-  pools.names={}
-  for i,name in ipairs(life.names[town and "town" or kind]) do
-   pools.names[i]="I think I'll call this place ‘"..name.."’. Just between us."
-  end
- elseif key=="seasons" then
+ if key=="seasons" then
   local season=A.photoSeason()
   pools.seasons={season[2],season[3],season[4]}
  end
  local pool=pools[key]
  if not pool and key~="diary" and key~="area" then
-  print("/whisperingavatar photo hints, area, wishes, names, reflections, seasons, compassion, friendship, farewell, diary, off")
+  print("/whisperingavatar photo hints, area, wishes, reflections, seasons, compassion, friendship, farewell, diary, off")
   return
  end
  stop()
